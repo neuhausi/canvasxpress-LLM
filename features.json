@@ -1,12 +1,12 @@
 {
-  "engineVersion": "75.2",
+  "engineVersion": "75.3",
   "source": "Generated from the CanvasXpress parameter registry (data/json/doc.json) and docs/llm-kb/feature-families.json by python/modules/features.py.",
   "counts": {
-    "parameters": 1834,
+    "parameters": 1844,
     "categories": 141,
     "graphTypes": 74,
     "distinctGraphTypes": 69,
-    "curatedFeatures": 34
+    "curatedFeatures": 36
   },
   "families": [
     {
@@ -1365,6 +1365,46 @@
           ]
         },
         {
+          "kind": "feature",
+          "name": "Ideogram region highlights and position markers (ideogramHighlights)",
+          "summary": "The Genome graph type draws a chromosome ideogram (cytoband track) and, via the ideogramHighlights parameter, overlays ideogram.js-style annotations on it: translucent outlined region boxes spanning a genomic start-end interval, and triangular position markers placed in a lane below or above the band at a single genomic position. Markers that share a group value are given one colour and collected into a swatch legend (e.g. clinical-significance categories such as Pathogenic/Benign/Uncertain). Each highlight accepts start, end, position, color, outline, opacity, label, group, side and shape.",
+          "params": [],
+          "docs": [],
+          "aliases": [
+            "ideogramHighlights",
+            "ideogram highlight",
+            "ideogram highlights",
+            "chromosome highlight",
+            "chromosome region highlight",
+            "cytoband highlight",
+            "highlight chromosome region",
+            "ideogram annotation",
+            "chromosome band annotation",
+            "clinical significance markers",
+            "variant markers on chromosome",
+            "karyotype highlight"
+          ]
+        },
+        {
+          "kind": "feature",
+          "name": "Whole-genome karyotype view (ideogramChromosomeNumber:\"all\")",
+          "summary": "The Genome graph type renders a whole-genome karyotype when ideogramChromosomeNumber is \"all\": every chromosome of the assembly is drawn as a horizontal ideogram in a grid on one shared bp-to-pixel scale (the longest chromosome fills a column, shorter ones are proportionally shorter), with ideogramLayoutColumns setting the number of columns. Per-chromosome annotations ride along: ideogramHighlights region boxes and position markers routed by a chr key (grouped markers share a colour and a single grid-wide swatch legend), and per-chromosome data-overlay tracks - box tracks as spectrum-coloured copy-number/variant segments and bar tracks as density histograms - placed on each chromosome by a track/feature chr field. The default single-chromosome genome browser is unchanged. hg38 is bundled; other assemblies load through CanvasXpress.chromosomes.",
+          "params": [],
+          "docs": [],
+          "aliases": [
+            "karyotype",
+            "whole-genome ideogram",
+            "whole genome karyotype",
+            "chromosome overview",
+            "cytogenetic map",
+            "all chromosomes",
+            "genome-wide variant map",
+            "karyogram",
+            "chromosome ideogram grid",
+            "genome-wide ideogram"
+          ]
+        },
+        {
           "kind": "category",
           "name": "Circular Graph Arc Sectors",
           "summary": "General parameters for arc sectors in circular graphs",
@@ -1555,6 +1595,14 @@
             "featureTranslateHeight",
             "featureTranslateShow",
             "featureTypeDefault",
+            "featureSeqLogoHeight",
+            "featureSeqLogoMethod",
+            "featureSeqLogoColorScheme",
+            "featureSeqLogoShowAxis",
+            "featureStyle",
+            "featureArrowheadWidth",
+            "featureArrowheadHeight",
+            "featureLegend",
             "featureStaggered",
             "featurePriority"
           ],
@@ -1715,7 +1763,9 @@
             "showIdeogram",
             "ideogramHeight",
             "ideogramChromosome",
-            "ideogramChromosomePosition"
+            "ideogramChromosomePosition",
+            "ideogramLayoutColumns",
+            "ideogramHighlights"
           ],
           "graphTypes": [
             "Circular",
@@ -2057,7 +2107,7 @@
         },
         {
           "name": "Genome",
-          "summary": "Genome browser with feature, sequence and signal tracks. A dataframe track carries scatter, line, bar and lollipop sub-plots on independent left and right value axes, so a GWAS regional association (LocusZoom) plot is a two-track chart: -log10(p) coloured by LD r2 with the lead SNP and a recombination-rate line above, transcript models with exons, strand and priority row packing below.",
+          "summary": "Genome browser with feature, sequence and signal tracks. A dataframe track carries scatter, line, bar and lollipop sub-plots on independent left and right value axes, so a GWAS regional association (LocusZoom) plot is a two-track chart: -log10(p) coloured by LD r2 with the lead SNP and a recombination-rate line above, transcript models with exons, strand and priority row packing below. A seqlogo track (type:\"seqlogo\") draws ggseqlogo-style sequence logos: per-position stacks of height-scaled letters from aligned sequences (engine-computed position weight matrix) or a precomputed matrix, with bits (Schneider-Stephens information content) or probability heights, DNA/RNA/protein alphabets, and eight named colour schemes (featureSeqLogoMethod / featureSeqLogoColorScheme / featureSeqLogoHeight / featureSeqLogoShowAxis). Feature (gene) tracks can render as gggenes-style gene arrow maps (featureStyle:\"arrow\", also settable per track or per feature via shape:\"arrow\"): each gene's terminal segment is drawn arrow-capped to point in the transcription direction (dir, or the forward boolean alias), with featureArrowheadWidth controlling the arrowhead length; multiple molecules stack as one feature track per row.",
           "aliases": [
             "genome browser",
             "igv-like tracks",
@@ -2075,10 +2125,25 @@
             "gene track",
             "transcript track",
             "exon track",
-            "gencode browser"
+            "gencode browser",
+            "sequence logo",
+            "seqlogo",
+            "ggseqlogo",
+            "motif logo",
+            "pwm logo",
+            "position weight matrix logo",
+            "information content logo",
+            "conservation logo",
+            "gggenes",
+            "gene arrow map",
+            "gene map",
+            "geom_gene_arrow",
+            "gene arrow",
+            "gene arrows",
+            "arrow glyph"
           ],
           "aliasOf": null,
-          "exampleCount": 8,
+          "exampleCount": 14,
           "examples": [
             "https://www.canvasxpress.org/examples/genome-1.html",
             "https://www.canvasxpress.org/examples/genome-2.html",
