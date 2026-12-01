@@ -1,12 +1,12 @@
 {
-  "engineVersion": "75.3",
+  "engineVersion": "75.4",
   "source": "Generated from the CanvasXpress parameter registry (data/json/doc.json) and docs/llm-kb/feature-families.json by python/modules/features.py.",
   "counts": {
-    "parameters": 1844,
+    "parameters": 1865,
     "categories": 141,
     "graphTypes": 74,
     "distinctGraphTypes": 69,
-    "curatedFeatures": 36
+    "curatedFeatures": 37
   },
   "families": [
     {
@@ -153,13 +153,22 @@
           "name": "Line Graphs",
           "summary": "General parameters in line graphs",
           "params": [
+            "coordinateLineColor",
             "lineDecoration",
             "lineErrorType",
-            "coordinateLineColor",
+            "lineLabelAlign",
+            "lineLabelBaseline",
+            "lineLabelColor",
+            "lineLabelFontSize",
+            "lineLabelFontStyle",
+            "lineLabelMargin",
+            "lineLabelRotate",
+            "lineLabelScaleFontFactor",
             "lineType",
+            "showLineEndLabels",
+            "showLineLabels",
             "tension",
             "tensionSegments",
-            "showLineEndLabels",
             "connectNullData",
             "isSlopePlot"
           ],
@@ -504,7 +513,7 @@
             "line chart"
           ],
           "aliasOf": null,
-          "exampleCount": 11,
+          "exampleCount": 12,
           "examples": [
             "https://www.canvasxpress.org/examples/line-1.html",
             "https://www.canvasxpress.org/examples/line-3.html",
@@ -587,7 +596,7 @@
             "two-study gwas"
           ],
           "aliasOf": null,
-          "exampleCount": 147,
+          "exampleCount": 150,
           "examples": [
             "https://www.canvasxpress.org/examples/scatter2d-1.html",
             "https://www.canvasxpress.org/examples/scatter2d-2.html",
@@ -881,6 +890,7 @@
             "contourType",
             "contourLevels",
             "showContourLevel",
+            "curvedContourLabels",
             "showContourDataPoints",
             "contourDataPointsColor",
             "contourColorScheme"
@@ -1152,14 +1162,18 @@
         },
         {
           "name": "Contour",
-          "summary": "Contour plot of a 2D density or surface.",
+          "summary": "Contour plot of a 2D density or surface. Iso-line level labels can be drawn curved along the line (curvedContourLabels, tangent-rotated with a gap cut in the line) instead of flat.",
           "aliases": [
-            "contour"
+            "contour",
+            "geom_textcontour",
+            "geom_labelcontour",
+            "curved contour labels"
           ],
           "aliasOf": null,
-          "exampleCount": 1,
+          "exampleCount": 2,
           "examples": [
-            "https://www.canvasxpress.org/examples/contour-6.html"
+            "https://www.canvasxpress.org/examples/contour-6.html",
+            "https://www.canvasxpress.org/examples/contour-7.html"
           ]
         },
         {
@@ -1970,7 +1984,18 @@
             "upsetPointSizeFactor",
             "upsetLineSizeFactor",
             "upsetMatrixPlotBarRatio",
-            "upsetSetsBarRatio"
+            "upsetSetsBarRatio",
+            "upsetSortSets",
+            "upsetSortIntersections",
+            "upsetSortIntersectionsBy",
+            "upsetMinSize",
+            "upsetMaxSize",
+            "upsetMinDegree",
+            "upsetMaxDegree",
+            "nUpSetIntersections",
+            "upsetQueries",
+            "upsetAnnotationPanels",
+            "upsetAnnotationPanelsRatio"
           ],
           "graphTypes": [
             "Heatmap"
@@ -2162,7 +2187,7 @@
             "calendar"
           ],
           "aliasOf": null,
-          "exampleCount": 41,
+          "exampleCount": 42,
           "examples": [
             "https://www.canvasxpress.org/examples/heatmap-1.html",
             "https://www.canvasxpress.org/examples/heatmap-2.html",
@@ -2197,10 +2222,21 @@
         },
         {
           "name": "Upset",
-          "summary": "UpSet plot of set intersections.",
+          "summary": "UpSet plot of set intersections, with complex-upset-style controls: sort sets/intersections (upsetSortSets, upsetSortIntersections, upsetSortIntersectionsBy by cardinality/degree/ratio), filter intersections (upsetMinSize/upsetMaxSize/upsetMinDegree/upsetMaxDegree, nUpSetIntersections for top-N), query highlighting (upsetQueries recolours a named set row or intersection column, its size bar and matrix dots), and per-intersection annotation panels (upsetAnnotationPanels: a boxplot and/or violin strip per intersection column, built from element membership, stacked above the Size bar and matrix).",
           "aliases": [
             "upset plot",
-            "set intersections"
+            "set intersections",
+            "complex-upset",
+            "complexupset",
+            "upset_query",
+            "sort_intersections_by",
+            "min_degree",
+            "n_intersections",
+            "intersection matrix sort",
+            "upset annotation panel",
+            "upset_annotate",
+            "intersection boxplot",
+            "intersection violin"
           ],
           "aliasOf": null,
           "exampleCount": 0,
@@ -5612,6 +5648,26 @@
           ]
         },
         {
+          "kind": "feature",
+          "name": "Curved text along a path (drawPathText)",
+          "summary": "Native per-glyph curved text rendering along an arbitrary pixel polyline (drawPathText/getPathTextArea in canvasXpress.text.js, modelled on the existing constant-radius drawArcText), with an optional gap cut in the underlying line (splitPolylineAtArcSpan), geomtextpath-style. Wired into contour iso-line labels (curvedContourLabels, default off) and line-series labels (showLinePathLabels, default off), both falling back to the existing flat label placement when the curved label does not fit.",
+          "params": [],
+          "docs": [],
+          "aliases": [
+            "geom_textpath",
+            "geomtextpath",
+            "geom_textcontour",
+            "geom_labelcontour",
+            "geom_textline",
+            "text on path",
+            "curved text",
+            "text along a line",
+            "text along a path",
+            "curved text along a line",
+            "contour line labels"
+          ]
+        },
+        {
           "kind": "category",
           "name": "Animations and Visualization Transitions",
           "summary": "Animation and visualization transition parameters",
@@ -6985,7 +7041,7 @@
         {
           "kind": "feature",
           "name": "Dashboards and connectors",
-          "summary": "canvasxpress-dashboards: linked multi-chart dashboards with shared filters, joins between sources, calculated fields on a source, a no-code builder, a data-first wizard (upload or paste data parsed by the CanvasXpress engine, a column check that flags bad cells, chart suggestions from the canvasxpress-mcp selector, one-click publish), share links and live sources, export of a dashboard (or a one-panel dashboard) as self-contained HTML, PNG or a print-ready PDF, publish & embed of a whole dashboard or a single chart (stable share URL republished in place on save, an auto-resizing iframe, a <cxd-embed> web component and a PNG fallback for RSS/email), an organisation brand lock (CXD_BRAND) enforced on saves and shared views, plus electronic records and signatures (immutable hash-chained version history with re-authenticated e-signatures, a Part 11 mapping) and scheduled data refresh; declarative per-panel drill-through actions (spec 1.4: on a mark click, set a dashboard parameter and re-query, write a filter predicate into the global filter model, or focus another panel); a whole linked dashboard from one table (the wizard and the canvasxpress-mcp suggest_canvasxpress_dashboard tool match a patient-cohort or sequencing run-QC table to filters, linked charts and a click-to-load case card; any other table with a factor and two numeric columns gets a generic explore dashboard, and the same dashboard renders live inside the chat as an MCP App whose Save downloads the spec as JSON that can be dropped on the Builder's Data page to open it); proactive insights (a fixed, deterministic strip of declared-threshold failures, Kruskal-Wallis group differences corrected for multiple testing and Tukey outliers, each caption carrying its figures, computed server-side under the viewer's row/column security, no model involved); storyboards (a guided tour: ordered steps that each set filters or a filter scheme, parameters and a panel in view with a line of narration, played with previous/play/next); and R (canvasXpressDashboards htmlwidget with Shiny inputs) and Python (canvasxpress-dashboards: Jupyter, Flask, Dash) wrappers that render a spec or turn a data frame into a dashboard; a dashboard-wide chart background (chartBackground: a CSS colour, 'transparent' to let the host surface show through, or 'dashboard' for the dashboard's own background) so every panel blends into the surface that embeds it; canvasxpress-connectors: SQL databases and cloud warehouses via SQLAlchemy, in-process DuckDB over Parquet/CSV, Google Sheets, Google Analytics, Salesforce and ServiceNow, with database pushdown (also in the browser) and no credential in the browser. Connector extras available: alphavantage, analytics, bigquery, databricks, duckdb, mssql, mysql, nasdaq, oracle, pins, pins-s3, posit-connect, postgres, redshift, salesforce, servicenow, sheets, snowflake, stooq, teradata, yahoo.",
+          "summary": "canvasxpress-dashboards: linked multi-chart dashboards with shared filters, joins between sources, calculated fields on a source, a no-code builder, a data-first wizard (upload or paste data parsed by the CanvasXpress engine, a column check that flags bad cells, chart suggestions from the canvasxpress-mcp selector, one-click publish), share links and live sources, export of a dashboard (or a one-panel dashboard) as self-contained HTML, PNG or a print-ready PDF, publish & embed of a whole dashboard or a single chart (stable share URL republished in place on save, an auto-resizing iframe, a <cxd-embed> web component and a PNG fallback for RSS/email), an organisation brand lock (CXD_BRAND) enforced on saves and shared views, plus electronic records and signatures (immutable hash-chained version history with re-authenticated e-signatures, a Part 11 mapping) and scheduled data refresh; declarative per-panel drill-through actions (spec 1.4: on a mark click, set a dashboard parameter and re-query, write a filter predicate into the global filter model, or focus another panel); a whole linked dashboard from one table (the wizard and the canvasxpress-mcp suggest_canvasxpress_dashboard tool match a patient-cohort or sequencing run-QC table to filters, linked charts and a click-to-load case card; any other table with a factor and two numeric columns gets a generic explore dashboard, and the same dashboard renders live inside the chat as an MCP App whose Save downloads the spec as JSON that can be dropped on the Builder's Data page to open it); proactive insights (a fixed, deterministic strip of declared-threshold failures, Kruskal-Wallis group differences corrected for multiple testing and Tukey outliers, each caption carrying its figures, computed server-side under the viewer's row/column security, no model involved); storyboards (a guided tour: ordered steps that each set filters or a filter scheme, parameters and a panel in view with a line of narration, played with previous/play/next); and R (canvasXpressDashboards htmlwidget with Shiny inputs) and Python (canvasxpress-dashboards: Jupyter, Flask, Dash) wrappers that render a spec or turn a data frame into a dashboard; a dashboard-wide chart background (chartBackground: a CSS colour, 'transparent' to let the host surface show through, or 'dashboard' for the dashboard's own background) so every panel blends into the surface that embeds it; native per-user sign-in for publishing (a PKCE authorize/login/token flow for native and mobile clients, bearer-token-authenticated publishing as the signed-in user alongside the existing service-key path, token revocation, an OIDC option beside the password form, and self-service account deletion); canvasxpress-connectors: SQL databases and cloud warehouses via SQLAlchemy, in-process DuckDB over Parquet/CSV, Google Sheets, Google Analytics, Salesforce and ServiceNow, with database pushdown (also in the browser) and no credential in the browser. Connector extras available: alphavantage, analytics, bigquery, databricks, duckdb, mssql, mysql, nasdaq, oracle, pins, pins-s3, posit-connect, postgres, redshift, salesforce, servicenow, sheets, snowflake, stooq, teradata, yahoo.",
           "params": [
             "dashboardsServiceURL",
             "connectorsServiceURL"
@@ -7023,6 +7079,11 @@
             "responsive embed",
             "brand lock",
             "organisation theme",
+            "native sign-in",
+            "pkce",
+            "native client login",
+            "bearer token",
+            "token revocation",
             "data wizard",
             "chart wizard",
             "data-first wizard",
