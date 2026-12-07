@@ -1,6 +1,6 @@
 # CanvasXpress Feature Inventory
 
-A complete, generated map of CanvasXpress features (v75.8): 74 graph types (69 distinct; the rest are alternative names) and 1865 configuration parameters in 141 categories, grouped into families. Each entry lists its key parameters, the graph types it applies to, documentation, gallery examples, and **also known as** terms used by other tools, so a search in any vocabulary finds it. Generated from the engine's parameter registry, so it matches the shipped code. The full parameter reference is in `SCHEMA.md` and the config JSON Schema.
+A complete, generated map of CanvasXpress features (v75.9): 74 graph types (69 distinct; the rest are alternative names) and 1866 configuration parameters in 142 categories, grouped into families. Each entry lists its key parameters, the graph types it applies to, documentation, gallery examples, and **also known as** terms used by other tools, so a search in any vocabulary finds it. Generated from the engine's parameter registry, so it matches the shipped code. The full parameter reference is in `SCHEMA.md` and the config JSON Schema.
 
 ## Families
 
@@ -18,6 +18,7 @@ A complete, generated map of CanvasXpress features (v75.8): 74 graph types (69 d
 - **Accessibility** — Screen-reader, keyboard and visual accessibility.
 - **AI and natural language** — Generating and modifying charts from plain English.
 - **Export, integration and reproducibility** — Image export, language bindings, specs and platform services.
+- **Extensibility and plugins** — Runtime extension of the engine: register and lazily load plugins that contribute toolbar items, menu entries, Customizer tabs, render/data hooks and config params.
 
 ## Everyday charts
 
@@ -386,3 +387,12 @@ Image export, language bindings, specs and platform services.
 - **Print** — Image export: download or open in a window, high-resolution magnification, thumbnails and file naming. Parameters: `cacheBase64`, `printType`, `printMagnification`, `printThumbnail`, `saveFilename`. Also known as: png export, image export, download image, high resolution, print.
 - **R** — Parameters associated with R. Parameters: `loadRDatasets`, `Rdataset`.
 - **cxplot** — General properties used in cxplot. Parameters: `aes`, `ggplot`.
+
+## Extensibility and plugins
+
+Runtime extension of the engine: register and lazily load plugins that contribute toolbar items, menu entries, Customizer tabs, render/data hooks and config params.
+
+### Features
+
+- **Runtime plugin system (registerPlugin / loadPlugin)** — A general runtime extension contract: CanvasXpress.registerPlugin registers a plugin descriptor and CanvasXpress.loadPlugin lazily loads one same-origin (with SRI from a build manifest). A plugin is installed per-instance and torn down on destroy, and can contribute toolbar items, context-menu entries, a Customizer tab, afterRender/onDataUpdate hooks, and config params (through the canonical def*/doc.json registry under a Plugin category). The LLM autocomplete brain ships as the first external plugin (canvasXpress.llmAutocomplete.js), loaded on demand and excluded from canvasXpress.min.js. Also known as: plugin, plugins, extension, add-on, registerPlugin, loadPlugin, plugin system, runtime extension, core bundle, slim build, modular build, canvasXpress.core.min.js.
+- **Plugin** — Parameters associated with the runtime plugin system. Parameters: `plugins`. Also known as: plugin, plugins, extension.

@@ -1,12 +1,12 @@
 {
-  "engineVersion": "75.8",
+  "engineVersion": "75.9",
   "source": "Generated from the CanvasXpress parameter registry (data/json/doc.json) and docs/llm-kb/feature-families.json by python/modules/features.py.",
   "counts": {
-    "parameters": 1865,
-    "categories": 141,
+    "parameters": 1866,
+    "categories": 142,
     "graphTypes": 74,
     "distinctGraphTypes": 69,
-    "curatedFeatures": 37
+    "curatedFeatures": 38
   },
   "families": [
     {
@@ -7230,6 +7230,51 @@
           "docs": [],
           "examples": [],
           "aliases": []
+        }
+      ],
+      "graphTypes": []
+    },
+    {
+      "id": "extensibility",
+      "name": "Extensibility and plugins",
+      "summary": "Runtime extension of the engine: register and lazily load plugins that contribute toolbar items, menu entries, Customizer tabs, render/data hooks and config params.",
+      "features": [
+        {
+          "kind": "feature",
+          "name": "Runtime plugin system (registerPlugin / loadPlugin)",
+          "summary": "A general runtime extension contract: CanvasXpress.registerPlugin registers a plugin descriptor and CanvasXpress.loadPlugin lazily loads one same-origin (with SRI from a build manifest). A plugin is installed per-instance and torn down on destroy, and can contribute toolbar items, context-menu entries, a Customizer tab, afterRender/onDataUpdate hooks, and config params (through the canonical def*/doc.json registry under a Plugin category). The LLM autocomplete brain ships as the first external plugin (canvasXpress.llmAutocomplete.js), loaded on demand and excluded from canvasXpress.min.js.",
+          "params": [],
+          "docs": [],
+          "aliases": [
+            "plugin",
+            "plugins",
+            "extension",
+            "add-on",
+            "registerPlugin",
+            "loadPlugin",
+            "plugin system",
+            "runtime extension",
+            "core bundle",
+            "slim build",
+            "modular build",
+            "canvasXpress.core.min.js"
+          ]
+        },
+        {
+          "kind": "category",
+          "name": "Plugin",
+          "summary": "Parameters associated with the runtime plugin system",
+          "params": [
+            "plugins"
+          ],
+          "graphTypes": "all",
+          "docs": [],
+          "examples": [],
+          "aliases": [
+            "plugin",
+            "plugins",
+            "extension"
+          ]
         }
       ],
       "graphTypes": []

@@ -135,6 +135,11 @@ deferred work here.
 - **Export** — charts export to PNG (high-resolution via `printMagnification`), SVG, vector PDF
   (`savePDF()`: native writer, tagged with the alt text, chart JSON attached and re-loadable), and
   reproducible JSON/config.
+- **Runtime plugins** — a general extension contract (`CanvasXpress.registerPlugin` /
+  `CanvasXpress.loadPlugin`) lets an optional subsystem ship as a standalone, same-origin file
+  (loaded on demand with Subresource Integrity, not bundled into the core library) and contribute
+  toolbar items, context-menu entries, a Customizer tab, render/data hooks, and config parameters.
+  The LLM autocomplete engine is the first such plugin, loaded only when the chat needs it.
 
 ## Reproducibility
 
