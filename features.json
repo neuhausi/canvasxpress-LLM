@@ -1,8 +1,8 @@
 {
-  "engineVersion": "76.4",
+  "engineVersion": "76.5",
   "source": "Generated from the CanvasXpress parameter registry (data/json/doc.json) and docs/llm-kb/feature-families.json by python/modules/features.py.",
   "counts": {
-    "parameters": 1866,
+    "parameters": 1867,
     "categories": 142,
     "graphTypes": 74,
     "distinctGraphTypes": 69,
@@ -6711,6 +6711,7 @@
             "disableLLMService",
             "disableDataFilters",
             "disableCustomizer",
+            "disableDoubleClickCustomizer",
             "disableCanvas",
             "disableDrag",
             "disableKeys",
