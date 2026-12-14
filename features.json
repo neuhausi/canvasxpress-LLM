@@ -1,11 +1,11 @@
 {
-  "engineVersion": "76.7",
+  "engineVersion": "76.8",
   "source": "Generated from the CanvasXpress parameter registry (data/json/doc.json) and docs/llm-kb/feature-families.json by python/modules/features.py.",
   "counts": {
-    "parameters": 1867,
-    "categories": 142,
-    "graphTypes": 74,
-    "distinctGraphTypes": 69,
+    "parameters": 1879,
+    "categories": 144,
+    "graphTypes": 76,
+    "distinctGraphTypes": 71,
     "curatedFeatures": 38
   },
   "families": [
@@ -228,6 +228,24 @@
         },
         {
           "kind": "category",
+          "name": "Radial Bar Graphs",
+          "summary": "General parameters in radial bar graphs",
+          "params": [
+            "radialBarRingGap",
+            "radialBarHoleRatio",
+            "radialBarTrackColor",
+            "radialBarShowValues",
+            "radialBarValueSuffix"
+          ],
+          "graphTypes": [
+            "RadialBar"
+          ],
+          "docs": [],
+          "examples": [],
+          "aliases": []
+        },
+        {
+          "kind": "category",
           "name": "Scatter Plots",
           "summary": "General parameters in scatter plots",
           "params": [
@@ -314,6 +332,25 @@
           ],
           "graphTypes": [
             "TagCloud"
+          ],
+          "docs": [],
+          "examples": [],
+          "aliases": []
+        },
+        {
+          "kind": "category",
+          "name": "Waffle Graphs",
+          "summary": "General parameters in waffle graphs",
+          "params": [
+            "waffleRows",
+            "waffleColumns",
+            "waffleCellGap",
+            "waffleCellShape",
+            "waffleStart",
+            "waffleDirection"
+          ],
+          "graphTypes": [
+            "Waffle"
           ],
           "docs": [],
           "examples": [],
@@ -578,6 +615,28 @@
           "examples": []
         },
         {
+          "name": "RadialBar",
+          "summary": "Radial bar chart: one concentric ring per sample, each arc sweeping from 12 o'clock by value/max (setMax, default 100) over a grey track (ggplot2 geom_col + coord_polar(theta='y')).",
+          "aliases": [
+            "radial bar",
+            "radial bar chart",
+            "concentric rings",
+            "activity rings",
+            "progress rings",
+            "circular progress",
+            "nested rings",
+            "circular bar",
+            "polar bar"
+          ],
+          "aliasOf": null,
+          "exampleCount": 5,
+          "examples": [
+            "https://www.canvasxpress.org/examples/radialbar-1.html",
+            "https://www.canvasxpress.org/examples/radialbar-2.html",
+            "https://www.canvasxpress.org/examples/radialbar-3.html"
+          ]
+        },
+        {
           "name": "Scatter2D",
           "summary": "2D scatter plot, the base for fits, densities, histograms, KM curves and more, including genome-wide Manhattan, CNV, and mirrored dual-study Miami plots via scatterType (scatterType miami adds a second -log10(p) track drawn downward with manhattanMarkerLogPValueBottom + manhattanColorsBottom).",
           "aliases": [
@@ -750,6 +809,27 @@
           "aliasOf": null,
           "exampleCount": 0,
           "examples": []
+        },
+        {
+          "name": "Waffle",
+          "summary": "Waffle (unit) chart: a rows x columns grid (default 10x10) where each sample gets cells by its share of the total, largest-remainder rounded, filled from a chosen corner by rows or columns.",
+          "aliases": [
+            "waffle",
+            "waffle chart",
+            "unit chart",
+            "square pie",
+            "square pie chart",
+            "grid plot",
+            "percentage grid",
+            "dot matrix chart",
+            "isotype grid"
+          ],
+          "aliasOf": null,
+          "exampleCount": 2,
+          "examples": [
+            "https://www.canvasxpress.org/examples/waffle-1.html",
+            "https://www.canvasxpress.org/examples/waffle-2.html"
+          ]
         },
         {
           "name": "Waterfall",
@@ -3320,6 +3400,7 @@
             "QQ",
             "Quantile",
             "Radar",
+            "RadialBar",
             "Ribbon",
             "Ridgeline",
             "Sankey",
@@ -3344,6 +3425,7 @@
             "Upset",
             "Violin",
             "Volcano",
+            "Waffle",
             "Waterfall",
             "WordCloud"
           ],
@@ -3463,6 +3545,7 @@
             "QQ",
             "Quantile",
             "Radar",
+            "RadialBar",
             "Ribbon",
             "Ridgeline",
             "Sankey",
@@ -3487,6 +3570,7 @@
             "Upset",
             "Violin",
             "Volcano",
+            "Waffle",
             "Waterfall",
             "WordCloud"
           ],
@@ -3813,6 +3897,7 @@
             "QQ",
             "Quantile",
             "Radar",
+            "RadialBar",
             "Ribbon",
             "Ridgeline",
             "Sankey",
@@ -3837,6 +3922,7 @@
             "Upset",
             "Violin",
             "Volcano",
+            "Waffle",
             "Waterfall",
             "WordCloud"
           ],
@@ -3897,6 +3983,7 @@
             "QQ",
             "Quantile",
             "Radar",
+            "RadialBar",
             "Ribbon",
             "Ridgeline",
             "Sankey",
@@ -3921,6 +4008,7 @@
             "Upset",
             "Violin",
             "Volcano",
+            "Waffle",
             "Waterfall",
             "WordCloud"
           ],
@@ -4023,6 +4111,7 @@
             "QQ",
             "Quantile",
             "Radar",
+            "RadialBar",
             "Ribbon",
             "Ridgeline",
             "Sankey",
@@ -4047,6 +4136,7 @@
             "Upset",
             "Violin",
             "Volcano",
+            "Waffle",
             "Waterfall",
             "WordCloud"
           ],
@@ -4126,6 +4216,7 @@
             "QQ",
             "Quantile",
             "Radar",
+            "RadialBar",
             "Ribbon",
             "Ridgeline",
             "Sankey",
@@ -4150,6 +4241,7 @@
             "Upset",
             "Violin",
             "Volcano",
+            "Waffle",
             "Waterfall",
             "WordCloud"
           ],
@@ -4210,6 +4302,7 @@
             "QQ",
             "Quantile",
             "Radar",
+            "RadialBar",
             "Ribbon",
             "Ridgeline",
             "Sankey",
@@ -4234,6 +4327,7 @@
             "Upset",
             "Violin",
             "Volcano",
+            "Waffle",
             "Waterfall",
             "WordCloud"
           ],
@@ -4309,6 +4403,7 @@
             "QQ",
             "Quantile",
             "Radar",
+            "RadialBar",
             "Ribbon",
             "Ridgeline",
             "Sankey",
@@ -4333,6 +4428,7 @@
             "Upset",
             "Violin",
             "Volcano",
+            "Waffle",
             "Waterfall",
             "WordCloud"
           ],
@@ -4456,6 +4552,7 @@
             "QQ",
             "Quantile",
             "Radar",
+            "RadialBar",
             "Ribbon",
             "Ridgeline",
             "Sankey",
@@ -4480,6 +4577,7 @@
             "Upset",
             "Violin",
             "Volcano",
+            "Waffle",
             "Waterfall",
             "WordCloud"
           ],
@@ -4558,6 +4656,7 @@
             "QQ",
             "Quantile",
             "Radar",
+            "RadialBar",
             "Ribbon",
             "Ridgeline",
             "Sankey",
@@ -4582,6 +4681,7 @@
             "Upset",
             "Violin",
             "Volcano",
+            "Waffle",
             "Waterfall",
             "WordCloud"
           ],
@@ -4723,6 +4823,7 @@
             "QQ",
             "Quantile",
             "Radar",
+            "RadialBar",
             "Ribbon",
             "Ridgeline",
             "Sankey",
@@ -4747,6 +4848,7 @@
             "Upset",
             "Violin",
             "Volcano",
+            "Waffle",
             "Waterfall",
             "WordCloud"
           ],
@@ -4920,6 +5022,7 @@
             "showDataValues",
             "dataValuesFrequency",
             "dataValuesPosition",
+            "dataValuesPointPosition",
             "dataValuesHideOverlap",
             "binned",
             "binAlignment",
@@ -5205,6 +5308,7 @@
             "QQ",
             "Quantile",
             "Radar",
+            "RadialBar",
             "Ribbon",
             "Ridgeline",
             "Sankey",
@@ -5229,6 +5333,7 @@
             "Upset",
             "Violin",
             "Volcano",
+            "Waffle",
             "Waterfall",
             "WordCloud"
           ],
@@ -5845,6 +5950,7 @@
             "QQ",
             "Quantile",
             "Radar",
+            "RadialBar",
             "Ribbon",
             "Ridgeline",
             "Sankey",
@@ -5869,6 +5975,7 @@
             "Upset",
             "Violin",
             "Volcano",
+            "Waffle",
             "Waterfall",
             "WordCloud"
           ],

@@ -13,7 +13,7 @@ deferred work here.
 
 ## Charting
 
-- **60+ native graph types** from one unified config:
+- **70+ native graph types** from one unified config:
   - **Everyday:** bar, stacked / percent-stacked, line, area, pie, donut, scatter, bubble,
     histogram, waterfall, Pareto, lollipop, dumbbell, Cleveland dot, bump, radar, gantt,
     tornado, word/tag cloud.
