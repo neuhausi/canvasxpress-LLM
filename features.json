@@ -1,8 +1,8 @@
 {
-  "engineVersion": "76.8",
+  "engineVersion": "76.9",
   "source": "Generated from the CanvasXpress parameter registry (data/json/doc.json) and docs/llm-kb/feature-families.json by python/modules/features.py.",
   "counts": {
-    "parameters": 1879,
+    "parameters": 1881,
     "categories": 144,
     "graphTypes": 76,
     "distinctGraphTypes": 71,
@@ -3736,7 +3736,7 @@
         {
           "kind": "feature",
           "name": "File formats and data loading",
-          "summary": "Load JSON, XML, CSV/TSV and other delimited text, Apache Parquet, GML/GPML network files (including WikiPathways) and archives, by drag-and-drop or URL.",
+          "summary": "Load JSON, XML, CSV/TSV and other delimited text, Apache Parquet, HDF5 / AnnData (.h5/.h5ad single-cell files, parsed in-browser to a UMAP/tSNE/PCA Scatter2D of the cells, or a Heatmap when there is no embedding), GML/GPML network files (including WikiPathways) and archives, by drag-and-drop or URL. Set asDataFrame to load a table file as plain records (one row per variable, the other columns as annotations) instead of reshaping it for the graph type.",
           "params": [],
           "docs": [
             "https://www.canvasxpress.org/files.html"
@@ -3749,10 +3749,28 @@
             "xml",
             "gpml",
             "gml",
+            "hdf5",
+            "h5",
+            "h5ad",
+            "anndata",
+            "scanpy",
+            "single cell",
+            "single-cell",
             "file import",
             "drag and drop",
             "upload data",
-            "wikipathways"
+            "wikipathways",
+            "from_h5ad",
+            "python h5ad",
+            "load h5ad python",
+            "load single cell python",
+            "canvasxpress-scanpy",
+            "read_h5ad",
+            "asDataFrame",
+            "data frame",
+            "dataframe",
+            "raw rows",
+            "plain records"
           ]
         },
         {
@@ -7004,7 +7022,7 @@
         {
           "kind": "category",
           "name": "LLM",
-          "summary": "Generate or modify a chart config from plain English, with the built-in service or your own endpoint. The canvasxpress-mcp connector also renders charts and linked dashboards live inside the chat as an MCP App (one call from a bundled dataset such as penguins, iris or mtcars, or from your own table), with Save (spec as a JSON download) and Open in Builder; when a generated chart config comes back with its data, a 'Visualize live' button renders it in place from the render-ready data array. Data that is not already in the chat gets in by dragging the file (or several related files) onto the panel, which uploads it through the host in pieces, so no rows pass through the model. It installs in Claude as a plugin from its own marketplace (/plugin install canvasxpress --marketplace neuhausi/canvasxpress-mcp), bundling the remote connector plus a canvasxpress-charts skill that teaches the tool flow: select, generate, modify, validate, render. reconstruct_figure_from_url rebuilds a published figure as a live CanvasXpress chart from its open-access article URL and figure number (the `figure` extra): it fetches the article honouring robots.txt and licence (paywalls refused), locates the figure in HTML or PDF, and rebuilds it via a tier ladder — Tier 1 exact when the figure PNG carries CanvasXpress's own embedded data, Tier 3 from the paper's own data table for a volcano/survival figure when one is linked (native Volcano/KaplanMeier), else Tier 2 by vision reconstruction from the image — returning `{data, config, provenance}` (never raw bytes), with per-caller rate limits, a whole-call deadline and a kill switch.",
+          "summary": "Generate or modify a chart config from plain English, with the built-in service or your own endpoint. The canvasxpress-mcp connector also renders charts and linked dashboards live inside the chat as an MCP App (one call from a bundled dataset such as penguins, iris or mtcars, or from your own table), with Save (spec as a JSON download) and Open in Builder; when a generated chart config comes back with its data, a 'Visualize live' button renders it in place from the render-ready data array. Data that is not already in the chat gets in by dragging the file (or several related files) onto the panel, which uploads it through the host in pieces, so no rows pass through the model. It installs in Claude as a plugin from its own marketplace (/plugin install canvasxpress --marketplace neuhausi/canvasxpress-mcp), bundling the remote connector plus a canvasxpress-charts skill that teaches the tool flow: select, generate, modify, validate, render. reconstruct_figure_from_url rebuilds a published figure as a live CanvasXpress chart from its open-access article URL and figure number (the `figure` extra): it fetches the article honouring robots.txt and licence (paywalls refused), locates the figure in HTML or PDF, and rebuilds it via a tier ladder — Tier 1 exact when the figure PNG carries CanvasXpress's own embedded data, Tier 3 from the paper's own data table for a volcano/survival figure when one is linked (native Volcano/KaplanMeier), else Tier 2 by vision reconstruction from the image — returning `{data, config, provenance}` (never raw bytes), with per-caller rate limits, a whole-call deadline and a kill switch. Converter tools turn other libraries' plots into true CanvasXpress figures, each returning `{graphType, data, config, unsupported}`: Plotly and Highcharts, plus convert_seaborn_to_canvasxpress (boxplot, violinplot, heatmap, clustermap, scatterplot from a serialized DataFrame and seaborn mapping kwargs, no code executed) and convert_scanpy_to_canvasxpress (umap, dotplot, violin, heatmap, rank_genes_groups from already-derived arrays, so raw AnnData never passes through the model, with obs/var annotations kept and UMAP points uncapped).",
           "params": [
             "llmServiceURL",
             "dashboardsServiceURL",
@@ -7263,6 +7281,8 @@
           "summary": "General properties used in all visualizations",
           "params": [
             "graphType",
+            "hdf5Path",
+            "asDataFrame",
             "yieldingRender",
             "theme",
             "autoDefaults"
