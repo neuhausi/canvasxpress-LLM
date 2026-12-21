@@ -1,8 +1,8 @@
 {
-  "engineVersion": "77.0",
+  "engineVersion": "77.1",
   "source": "Generated from the CanvasXpress parameter registry (data/json/doc.json) and docs/llm-kb/feature-families.json by python/modules/features.py.",
   "counts": {
-    "parameters": 1881,
+    "parameters": 1892,
     "categories": 144,
     "graphTypes": 76,
     "distinctGraphTypes": 71,
@@ -655,7 +655,7 @@
             "two-study gwas"
           ],
           "aliasOf": null,
-          "exampleCount": 150,
+          "exampleCount": 151,
           "examples": [
             "https://www.canvasxpress.org/examples/scatter2d-1.html",
             "https://www.canvasxpress.org/examples/scatter2d-2.html",
@@ -1698,7 +1698,13 @@
             "featureArrowheadHeight",
             "featureLegend",
             "featureStaggered",
-            "featurePriority"
+            "featurePriority",
+            "segmentHeight",
+            "segmentColors",
+            "referenceValue",
+            "referenceLineWidth",
+            "segmentTinyFraction",
+            "segmentTinySize"
           ],
           "graphTypes": [
             "Genome"
@@ -2212,9 +2218,27 @@
         },
         {
           "name": "Genome",
-          "summary": "Genome browser with feature, sequence and signal tracks. A dataframe track carries scatter, line, bar and lollipop sub-plots on independent left and right value axes, so a GWAS regional association (LocusZoom) plot is a two-track chart: -log10(p) coloured by LD r2 with the lead SNP and a recombination-rate line above, transcript models with exons, strand and priority row packing below. A seqlogo track (type:\"seqlogo\") draws ggseqlogo-style sequence logos: per-position stacks of height-scaled letters from aligned sequences (engine-computed position weight matrix) or a precomputed matrix, with bits (Schneider-Stephens information content) or probability heights, DNA/RNA/protein alphabets, and eight named colour schemes (featureSeqLogoMethod / featureSeqLogoColorScheme / featureSeqLogoHeight / featureSeqLogoShowAxis). Feature (gene) tracks can render as gggenes-style gene arrow maps (featureStyle:\"arrow\", also settable per track or per feature via shape:\"arrow\"): each gene's terminal segment is drawn arrow-capped to point in the transcription direction (dir, or the forward boolean alias), with featureArrowheadWidth controlling the arrowhead length; multiple molecules stack as one feature track per row.",
+          "summary": "Genome browser with feature, sequence and signal tracks. A dataframe track carries scatter, line, bar and lollipop sub-plots on independent left and right value axes, so a GWAS regional association (LocusZoom) plot is a two-track chart: -log10(p) coloured by LD r2 with the lead SNP and a recombination-rate line above, transcript models with exons, strand and priority row packing below. A seqlogo track (type:\"seqlogo\") draws ggseqlogo-style sequence logos: per-position stacks of height-scaled letters from aligned sequences (engine-computed position weight matrix) or a precomputed matrix, with bits (Schneider-Stephens information content) or probability heights, DNA/RNA/protein alphabets, and eight named colour schemes (featureSeqLogoMethod / featureSeqLogoColorScheme / featureSeqLogoHeight / featureSeqLogoShowAxis). Feature (gene) tracks can render as gggenes-style gene arrow maps (featureStyle:\"arrow\", also settable per track or per feature via shape:\"arrow\"): each gene's terminal segment is drawn arrow-capped to point in the transcription direction (dir, or the forward boolean alias), with featureArrowheadWidth controlling the arrowhead length; multiple molecules stack as one feature track per row. A segment track (type:\"segment\") draws a copy-number variation (CNV) segment profile inspired by cnvstrmlineR plotSegments: each segment is a horizontal bar spanning its start..end genomic coordinates at a y position equal to its total copy number, coloured by a categorical event type (annotation: NEUT/AMP/DEL/LOH/HOMDEL/HETDEL/AMP-LOH/NEUT-LOH) via a built-in palette or a segmentColors override, with an optional dashed ploidy reference line (referenceValue / referenceLineWidth) on the track's own value scale, and a tiny-segment to diamond fallback (segmentTinyFraction / segmentTinySize) so focal events stay visible at genome scale; stacked segment tracks share one event-type legend (featureLegend) and compare across pinned value scales (setMinY / setMaxY), with ideogramHighlights shading regions of interest. When ideogramChromosomeNumber:\"all\" and every visible track is a segment track, the profile switches to a concatenated whole-genome layout: all chromosomes are laid end-to-end on one continuous x-axis in a single wide column (not the karyotype grid), each caller/sample stacked as its own value-scaled panel, with per-chromosome labels, boundary separators, alternating-grey chromosome banding and one shared event-type legend, and no ideogram cartoon — the cnvstrmlineR plotSegments genome-wide view (a mixed segment+other chart in \"all\" mode stays the karyotype grid). The concatenated view also supports a chromosome subset (ideogramChromosomeNumber as a list lays out only those chromosomes end-to-end), a per-panel copy-number value axis, interactive hover/click tooltips resolving each segment (chr, start/end, event type, copy number), and mouse-wheel zoom/pan of the genomic x-axis.",
           "aliases": [
             "genome browser",
+            "cnv",
+            "segment",
+            "cnv segment",
+            "cnv profile",
+            "copy number",
+            "copy-number variation",
+            "copy number segment",
+            "copy number profile",
+            "segment profile",
+            "cnv segment profile",
+            "segment track",
+            "plotsegments",
+            "cnvstrmline",
+            "cnvstrmliner",
+            "ploidy line",
+            "ploidy reference line",
+            "focal amplification",
+            "amplification deletion track",
             "igv-like tracks",
             "genomic tracks",
             "locuszoom",
@@ -2245,10 +2269,23 @@
             "geom_gene_arrow",
             "gene arrow",
             "gene arrows",
-            "arrow glyph"
+            "arrow glyph",
+            "genome-wide cnv",
+            "whole-genome cnv profile",
+            "concatenated genome plot",
+            "genome-wide segments",
+            "all-chromosome cnv",
+            "whole genome segment profile",
+            "genome-wide copy number",
+            "concatenated cnv profile",
+            "chromosome subset genome",
+            "selected chromosomes cnv",
+            "genome wheel zoom",
+            "zoomable genome cnv",
+            "per-chromosome cnv subset"
           ],
           "aliasOf": null,
-          "exampleCount": 14,
+          "exampleCount": 17,
           "examples": [
             "https://www.canvasxpress.org/examples/genome-1.html",
             "https://www.canvasxpress.org/examples/genome-2.html",
@@ -5897,6 +5934,10 @@
             "sizeKey",
             "sizeByData",
             "sizeLegendTitle",
+            "transparencyBy",
+            "transparencyByContinuous",
+            "transparencies",
+            "transparencyLegendTitle",
             "outlineBy",
             "outlineByData",
             "patternBy",
@@ -6001,7 +6042,12 @@
           "examples": [],
           "aliases": [
             "marker style",
-            "point style"
+            "point style",
+            "variable opacity",
+            "opacity by variable",
+            "point transparency",
+            "alpha aesthetic",
+            "map alpha to a variable"
           ]
         },
         {
@@ -6258,6 +6304,7 @@
             "showSizeLabelLegend",
             "showSizeLegend",
             "showSizeNodeLegend",
+            "showTransparencyLegend",
             "showVariableLegend",
             "sizeLegendNested"
           ],
@@ -7136,7 +7183,7 @@
         {
           "kind": "feature",
           "name": "Language bindings and frameworks",
-          "summary": "The same chart specification works in JavaScript, the R htmlwidget (Shiny, R Markdown, Quarto), Python (Jupyter, Dash, Streamlit, Flask) and Julia (CanvasXpress.jl: IJulia, Pluto, VS Code, Documenter), plus React, VS Code notebooks and Observable.",
+          "summary": "The same chart specification works in JavaScript, the R htmlwidget (Shiny, R Markdown, Quarto; with R helpers cx_dashboard() for a linked dashboard from a plain-English prompt and cx_locus() for LocusZoom regional association plots), Python (Jupyter, Dash, Streamlit, Flask) and Julia (CanvasXpress.jl: IJulia, Pluto, VS Code, Documenter), plus React, VS Code notebooks and Observable.",
           "params": [],
           "docs": [
             "https://www.canvasxpress.org/r-interface.html",
